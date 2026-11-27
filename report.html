@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Water Leakage - AquaWatch</title>
+  <meta name="description" content="Submit a water leakage report on campus. Quick reporting for taps, broken pipes, and tanks to prevent water loss.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="AquaWatch Home">
+        <div class="brand-icon">
+          <svg style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          Aqua<span>Watch</span>
+          <span class="brand-tagline-sub">Detect • Report • Conserve</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="report.html" class="nav-link active">Report Leakage</a></li>
+        <li><a href="tracking.html" class="nav-link">Track Reports</a></li>
+        <li><a href="dashboard.html" class="nav-link">Admin Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="tracking.html" class="btn btn-outline btn-sm">
+          <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Track Status
+        </a>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header Sub-Banner -->
+  <div style="background: var(--water-hero); color: #ffffff; padding: 2.5rem 0 3.5rem;">
+    <div class="container text-center" style="max-width: 700px;">
+      <span class="badge" style="background: rgba(0, 229, 255, 0.2); color: #00e5ff; border: 1px solid rgba(0, 229, 255, 0.3); margin-bottom: 0.75rem;">
+        Campus Maintenance Portal
+      </span>
+      <h1 style="color: #ffffff; font-size: 2.25rem; margin-bottom: 0.5rem;">
+        Report Water Leakage
+      </h1>
+      <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.5;">
+        Spotted water waste? Submit a report in under a minute. Our campus maintenance team will be dispatched immediately.
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Reporting Form Section -->
+  <main class="container form-page-container" style="margin-top: -2rem; margin-bottom: 4rem;">
+    <div class="form-card">
+      <div class="form-header-bar" style="background: linear-gradient(135deg, #0b192c 0%, #1e3e62 100%);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <h2 style="color: #ffffff; font-size: 1.4rem; margin-bottom: 0.2rem;">Incident Details Form</h2>
+            <p style="color: #cbd5e1; font-size: 0.85rem; margin: 0;">Please provide accurate location details for fast technician dispatch</p>
+          </div>
+          <span class="badge" style="background: rgba(255, 255, 255, 0.15); color: #ffffff;">
+            Ticket Prefix: AW-####
+          </span>
+        </div>
+      </div>
+
+      <form id="report-leakage-form" class="form-body" novalidate>
+        <!-- Reporter Name -->
+        <div class="form-group">
+          <label for="reporter-name" class="form-label">
+            Your Name / Role <span class="req">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="reporter-name" 
+            name="reporter" 
+            class="form-control" 
+            placeholder="e.g. Rahul Sharma (Student) or Dr. Verma (Faculty)" 
+            required
+            autocomplete="name"
+          >
+          <div class="invalid-feedback">Please enter your name or campus role (at least 2 characters).</div>
+        </div>
+
+        <!-- Location Row -->
+        <div class="form-row">
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label for="location" class="form-label" style="margin-bottom: 0;">
+                Campus Location Block <span class="req">*</span>
+              </label>
+              <button type="button" id="btn-open-location-qr" class="btn btn-sm btn-outline" style="padding: 2px 8px; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 4px; border-radius: var(--radius-full);" title="Scan or pick a campus spot QR code">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Location QR</span>
+              </button>
+            </div>
+            <select id="location" name="location" class="form-control" required>
+              <option value="" disabled selected>Select Campus Location</option>
+              <option value="College Block A">College Block A</option>
+              <option value="College Block B">College Block B</option>
+              <option value="Library">Library</option>
+              <option value="Laboratory">Laboratory</option>
+              <option value="Washroom">Washroom</option>
+              <option value="Canteen">Canteen</option>
+              <option value="Parking Area">Parking Area</option>
+              <option value="Other">Other Campus Area</option>
+            </select>
+            <div class="invalid-feedback">Please select a campus location.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="category" class="form-label">
+              Leakage Category <span class="req">*</span>
+            </label>
+            <select id="category" name="category" class="form-control" required>
+              <option value="" disabled selected>Select Leakage Category</option>
+              <option value="Leaking Tap">Leaking Tap / Faucet</option>
+              <option value="Broken Pipe">Broken / Burst Pipe</option>
+              <option value="Overflowing Tank">Overflowing Overhead Tank</option>
+              <option value="Water Cooler Leakage">Water Cooler Leakage</option>
+              <option value="Washroom Leakage">Washroom Flush / Drainage Leakage</option>
+              <option value="Other">Other Water Issue</option>
+            </select>
+            <div class="invalid-feedback">Please select a leakage category.</div>
+          </div>
+        </div>
+
+        <!-- Specific Location Description -->
+        <div class="form-group">
+          <label for="specific-location" class="form-label">
+            Specific Location Details <span class="req">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="specific-location" 
+            name="specificLocation" 
+            class="form-control" 
+            placeholder="e.g. 2nd Floor, West Wing corridor, next to Physics Lab 204" 
+            required
+          >
+          <div class="invalid-feedback">Please specify the exact room, floor, or nearby landmark.</div>
+        </div>
+
+        <!-- Severity Picker Radio Cards -->
+        <div class="form-group">
+          <label class="form-label">
+            Severity Level <span class="req">*</span>
+          </label>
+          <div class="severity-picker">
+            <div class="severity-card-option sev-low">
+              <input type="radio" id="sev-low" name="severity" value="Low">
+              <label for="sev-low" class="severity-card-label">
+                <span class="sev-dot"></span>
+                <span class="sev-name">Low Severity</span>
+                <span class="sev-sub">Slow drip, minor seepage</span>
+              </label>
+            </div>
+
+            <div class="severity-card-option sev-medium">
+              <input type="radio" id="sev-medium" name="severity" value="Medium" checked>
+              <label for="sev-medium" class="severity-card-label">
+                <span class="sev-dot"></span>
+                <span class="sev-name">Medium Severity</span>
+                <span class="sev-sub">Steady drip or pooling</span>
+              </label>
+            </div>
+
+            <div class="severity-card-option sev-high">
+              <input type="radio" id="sev-high" name="severity" value="High">
+              <label for="sev-high" class="severity-card-label">
+                <span class="sev-dot"></span>
+                <span class="sev-name">High Severity</span>
+                <span class="sev-sub">Burst pipe, active overflow</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Description -->
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+            <label for="description" class="form-label" style="margin-bottom: 0;">
+              Issue Description <span class="req">*</span>
+            </label>
+            <span id="desc-char-count" style="font-size: 0.78rem; color: var(--text-muted);">0 / 500</span>
+          </div>
+          <textarea 
+            id="description" 
+            name="description" 
+            class="form-control" 
+            rows="4" 
+            maxlength="500"
+            placeholder="Describe the problem, approximate rate of water loss, visible hazards (e.g., near electric sockets, slippery staircase), or any attempts made to shut off local valves." 
+            required
+          ></textarea>
+          <div class="invalid-feedback">Please provide at least 8 characters describing the issue.</div>
+        </div>
+
+        <!-- Compact Photo Upload Interface -->
+        <div class="form-group">
+          <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <span>Attach Leakage Photograph <span style="font-weight: 400; color: var(--text-muted); font-size: 0.82rem;">(Optional)</span></span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400;">JPG, PNG up to 5MB</span>
+          </label>
+          
+          <!-- Hidden HTML5 Inputs -->
+          <!-- 1. Dedicated Mobile Camera Input (Rear-Facing Environment Camera) -->
+          <input 
+            type="file" 
+            id="leakage-camera-input" 
+            accept="image/*" 
+            capture="environment" 
+            style="display: none;"
+          >
+          <!-- 2. Mobile Gallery / Desktop Image Input -->
+          <input 
+            type="file" 
+            id="leakage-gallery-input" 
+            accept="image/jpeg,image/jpg,image/png,image/*" 
+            style="display: none;"
+          >
+          <!-- 3. Desktop Drag & Drop Input -->
+          <input 
+            type="file" 
+            id="leakage-photo-input" 
+            accept="image/jpeg,image/jpg,image/png,image/*" 
+            style="display: none;"
+          >
+
+          <!-- Compact Navigation-Style Upload Bar -->
+          <div class="photo-nav-bar" id="compact-upload-box">
+            <button type="button" id="btn-take-photo" class="nav-upload-btn" title="Open camera to capture leakage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span>Take Photo</span>
+            </button>
+            <button type="button" id="btn-choose-gallery" class="nav-upload-btn" title="Upload from gallery or files">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Upload Photo</span>
+            </button>
+          </div>
+
+          <!-- Small Image Preview (only visible after capture/upload) -->
+          <div id="preview-container" class="compact-preview">
+            <img id="preview-thumb" src="" alt="Leak Preview" class="preview-thumb">
+            <div class="preview-meta">
+              <div id="preview-filename" class="preview-filename">photo.jpg</div>
+              <div id="preview-filesize" class="preview-filesize">Optimized: ~35 KB</div>
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="btn-retake-photo" class="btn-action-link" title="Retake photograph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>Retake</span>
+              </button>
+              <button type="button" id="btn-remove-img" class="btn-action-link btn-remove-link" title="Remove photograph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                <span>Remove</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notice Box -->
+        <div style="background-color: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.15rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+          <svg style="width: 22px; height: 22px; color: var(--secondary); flex-shrink: 0;" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+          </svg>
+          <div style="font-size: 0.82rem; color: var(--text-body); line-height: 1.45;">
+            <strong>Immediate Local Storage:</strong> This report will be logged into your browser's persistent storage, assigned an automated ticket ID, and queued for administrative review.
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div style="display: flex; gap: 1rem; align-items: center; justify-content: flex-end; flex-wrap: wrap;">
+          <button type="reset" class="btn btn-outline" onclick="document.getElementById('desc-char-count').textContent='0 / 500';">
+            Reset Form
+          </button>
+          <button type="submit" id="btn-submit-report" class="btn btn-primary btn-lg">
+            <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            Submit Leakage Report
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Submission Success Modal -->
+  <div id="modal-report-success" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-success-title">
+    <div class="modal-content" style="max-width: 500px; text-align: center;">
+      <div class="modal-body" style="padding: 2.5rem 2rem;">
+        <div class="success-icon-wrap">
+          <svg style="width: 34px; height: 34px;" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+
+        <h3 id="modal-success-title" style="font-size: 1.6rem; color: var(--primary-dark); margin-bottom: 0.5rem;">
+          Report Submitted!
+        </h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+          Thank you for helping conserve campus water. Your leakage report has been logged and queued for maintenance.
+        </p>
+
+        <div class="success-id-display">
+          <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #047857; font-weight: 700; margin-bottom: 0.25rem;">
+            Your Unique Report Ticket ID
+          </div>
+          <div id="success-report-id" class="success-id-text">AW-1001</div>
+          <div style="margin-top: 0.6rem;">
+            <button type="button" id="btn-copy-id" class="btn btn-sm" style="background: #ffffff; border: 1px solid #86efac; color: #047857;">
+              <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Ticket ID
+            </button>
+          </div>
+        </div>
+
+        <!-- Location & Ticket QR Code in Success Modal -->
+        <div class="success-qr-wrap" style="margin: 1.25rem 0; padding: 1rem; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); text-align: center;">
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.35rem; display: flex; align-items: center; justify-content: center; gap: 0.35rem;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Location & Ticket Tracking QR
+          </div>
+          <div id="success-location-qr" class="qr-canvas-holder" style="display: flex; justify-content: center; margin: 0.5rem 0;"></div>
+          <div id="success-location-label" style="font-size: 0.85rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.25rem;"></div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.4;">
+            Scan with your mobile camera to view exact location & monitor live repair progress
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline" data-dismiss="modal">
+            Submit Another Report
+          </button>
+          <button type="button" id="btn-track-now" class="btn btn-primary">
+            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Track Status Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Campus Location QR Scanner / Selector -->
+  <div id="modal-select-location-qr" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-loc-qr-title">
+    <div class="modal-content" style="max-width: 650px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <svg style="width: 20px; height: 20px; color: var(--secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <h3 id="modal-loc-qr-title" style="margin: 0; font-size: 1.15rem;">Campus Location QR Spots</h3>
+        </div>
+        <button type="button" class="btn-close-modal" data-dismiss="modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem;">
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.5;">
+          Select a verified campus spot below to simulate scanning a physical location QR sticker on campus. The location block and room details will auto-fill instantly.
+        </p>
+        <div class="campus-qr-grid" id="campus-preset-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="brand-logo" style="color: #ffffff; margin-bottom: 1rem; display: inline-flex;">
+            <div class="brand-icon">
+              <svg style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <div class="brand-text" style="color: #ffffff;">
+              Aqua<span>Watch</span>
+              <span class="brand-tagline-sub" style="color: #94a3b8;">Detect • Report • Conserve</span>
+            </div>
+          </a>
+          <p class="footer-text">
+            Every submission is validated client-side and saved into your browser's persistent storage for demonstration and hackathon jury review.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Platform Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html">Report Leakage</a></li>
+            <li><a href="tracking.html">Track Complaint</a></li>
+            <li><a href="dashboard.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Emergency Facilities</h4>
+          <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.6;">
+            Severe burst pipe? Contact Central Control Room at <strong>Ext 4401</strong> immediately.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 AquaWatch • Water Leakage Reporting and Monitoring Platform.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Role Switcher Widget -->
+  <div class="role-switcher-widget" id="role-switcher-widget">
+    <button type="button" class="role-switcher-btn" id="role-switcher-btn" aria-label="Switch User or Admin View" aria-haspopup="true" aria-expanded="false" title="Switch View (User / Admin)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </button>
+    <div class="role-dropdown-menu" id="role-dropdown-menu" role="menu">
+      <div class="role-dropdown-header">SWITCH VIEW</div>
+      <a href="report.html" class="role-dropdown-item active" id="role-opt-user" role="menuitem">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>User View</span>
+        <span class="role-check-mark">✓</span>
+      </a>
+      <a href="dashboard.html" class="role-dropdown-item" id="role-opt-admin" role="menuitem">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>Admin View</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

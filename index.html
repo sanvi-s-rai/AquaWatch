@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaWatch - Smart Water Leakage Reporting & Monitoring System</title>
+  <meta name="description" content="AquaWatch is a smart, campus-wide water leakage reporting and monitoring system for institutions and communities. Detect. Report. Resolve. Conserve.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="AquaWatch Home">
+        <div class="brand-icon">
+          <svg style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          Aqua<span>Watch</span>
+          <span class="brand-tagline-sub">Detect • Report • Conserve</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="report.html" class="nav-link">Report Leakage</a></li>
+        <li><a href="tracking.html" class="nav-link">Track Reports</a></li>
+        <li><a href="dashboard.html" class="nav-link">Admin Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="report.html" class="btn btn-primary btn-sm">
+          <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          Report a Leak
+        </a>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="live-pulse"></span>
+          Campus Water Conservation Platform
+        </div>
+        <h1 class="hero-title">
+          Detect. Report.<br>
+          <span class="gradient-text">Resolve. Conserve.</span>
+        </h1>
+        <p class="hero-subtitle">
+          An intelligent web-based water leakage reporting and maintenance monitoring system designed for college campuses, educational institutions, and residential communities.
+        </p>
+        <div class="hero-cta-group">
+          <a href="report.html" class="btn btn-primary btn-lg">
+            <svg style="width: 20px; height: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+            Report a Leakage
+          </a>
+          <a href="tracking.html" class="btn btn-outline btn-lg" style="color: #ffffff; border-color: rgba(255, 255, 255, 0.4);">
+            <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Track Status
+          </a>
+          <a href="dashboard.html" class="btn btn-secondary btn-lg">
+            <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            Admin View
+          </a>
+        </div>
+        <div class="hero-trust-badges">
+          <div class="trust-item">
+            <svg style="width: 18px; height: 18px;" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            Zero Hardware Required
+          </div>
+          <div class="trust-item">
+            <svg style="width: 18px; height: 18px;" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            Instant Ticket Generation
+          </div>
+          <div class="trust-item">
+            <svg style="width: 18px; height: 18px;" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            Rapid Facilities Dispatch
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Interactive Quick Card -->
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-title">
+            <span class="live-pulse"></span>
+            Campus Water Sentinel
+          </div>
+          <span class="badge" style="background: rgba(0, 229, 255, 0.2); color: #00e5ff; border: 1px solid rgba(0, 229, 255, 0.4);">
+            Live Sync
+          </span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 1.25rem;">
+          Real-time incident aggregation powered by browser LocalStorage. Track or inspect any maintenance ticket in seconds.
+        </p>
+
+        <div class="hero-stats-mini">
+          <div class="mini-stat-box">
+            <div class="mini-stat-val" id="hero-stat-total">--</div>
+            <div class="mini-stat-lbl">Total Incidents</div>
+          </div>
+          <div class="mini-stat-box">
+            <div class="mini-stat-val" id="hero-stat-saved" style="color: #34d399;">--</div>
+            <div class="mini-stat-lbl">Litres Conserved</div>
+          </div>
+        </div>
+
+        <div class="quick-lookup-box">
+          <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 0.5rem; font-weight: 600;">
+            Quick Ticket Lookup
+          </div>
+          <form id="hero-quick-search-form" class="quick-search-box" action="tracking.html" method="GET">
+            <svg style="width: 18px; height: 18px; color: #94a3b8;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" name="id" id="hero-search-input" placeholder="Enter ID (e.g. AW-1001)" required>
+            <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.4rem 0.9rem;">
+              Track
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Statistics Banner -->
+  <section class="stats-banner">
+    <div class="container">
+      <div class="stats-card-grid">
+        <div class="stat-metric-card">
+          <div class="stat-icon-wrap stat-icon-blue">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <h3 id="stat-total-count">0</h3>
+            <p>Total Reported</p>
+            <div class="stat-subtext">All campus submissions</div>
+          </div>
+        </div>
+
+        <div class="stat-metric-card">
+          <div class="stat-icon-wrap stat-icon-amber">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <h3 id="stat-pending-count" style="color: var(--status-pending);">0</h3>
+            <p>Pending Action</p>
+            <div class="stat-subtext">Awaiting staff assignment</div>
+          </div>
+        </div>
+
+        <div class="stat-metric-card">
+          <div class="stat-icon-wrap stat-icon-green">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <h3 id="stat-resolved-count" style="color: var(--status-resolved);">0</h3>
+            <p>Repairs Resolved</p>
+            <div class="stat-subtext" id="stat-resolution-rate">0% resolution rate</div>
+          </div>
+        </div>
+
+        <div class="stat-metric-card">
+          <div class="stat-icon-wrap stat-icon-purple">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </div>
+          <div class="stat-meta">
+            <h3 id="stat-litres-saved" style="color: #7c3aed;">0 L</h3>
+            <p>Est. Water Saved</p>
+            <div class="stat-subtext">Cumulative conservation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Statement Section -->
+  <section class="section-padding" style="background-color: #ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Campus Challenge</span>
+        <h2 class="section-title">Why Smart Water Monitoring Matters</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem;">
+          In educational institutions, hostels, and apartment complexes, undetected and unaddressed water leaks waste millions of litres of treated municipal water annually.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="step-icon" style="background: #fee2e2; color: #dc2626;">
+            <svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--primary-dark);">Unreported Dripping Taps</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
+            A single faucet leaking at just 30 drops per minute wastes over <strong>1,000 litres</strong> per month. When students don't have a quick way to report it, taps remain dripping for weeks.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="step-icon" style="background: #fef3c7; color: #d97706;">
+            <svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--primary-dark);">Rooftop Tank Overflows</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
+            Faulty ball valves on rooftop storage tanks cause unnoticed cascades over hostel and academic block terraces, losing tens of thousands of litres before someone manually turns off pumps.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="step-icon" style="background: #e0f2fe; color: #0284c7;">
+            <svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--primary-dark);">Facilities Bottlenecks</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">
+            Traditional maintenance relies on verbal complaints or disorganized registers. AquaWatch equips administrators with a centralized dashboard to assign plumbers and track tickets.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section-padding" style="background-color: var(--bg-main);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Simple & Fast Workflow</span>
+        <h2 class="section-title">How AquaWatch Works</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem;">
+          From spotting a puddle to verified repair, AquaWatch simplifies reporting into four swift steps.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon">
+            <svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+          <h3 class="step-title">Spot & Snap</h3>
+          <p class="step-desc">
+            Encounter a leaking faucet, washroom pipe burst, or water cooler leak. Take an optional photo.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon">
+            <svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <h3 class="step-title">Submit Report</h3>
+          <p class="step-desc">
+            Select the campus location and severity level. Instant submission gives you a unique <code>AW-xxxx</code> ticket ID.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon">
+            <svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <h3 class="step-title">Admin Dispatch</h3>
+          <p class="step-desc">
+            Maintenance supervisors prioritize high-severity reports, assign technicians, and track progress.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-icon">
+            <svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </div>
+          <h3 class="step-title">Resolve & Conserve</h3>
+          <p class="step-desc">
+            The repair is marked as resolved, students can track completion, and conserved water is computed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Features Section -->
+  <section class="section-padding" style="background-color: #ffffff;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Capabilities</span>
+        <h2 class="section-title">Designed for Fast Hackathon Evaluation</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem;">
+          Every interactive element is fully functional, persistent in LocalStorage, and built with pure web standards.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="stat-icon-wrap stat-icon-blue" style="margin-bottom: 1.25rem;">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Instant LocalStorage Sync</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">
+            Reports saved on the student reporting form are immediately visible in the Admin Dashboard and Tracking Module without page reload.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="stat-icon-wrap stat-icon-purple" style="margin-bottom: 1.25rem;">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Canvas Image Compression</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">
+            Client-side HTML5 canvas compression resizes user photos down to ~40KB so LocalStorage never overflows during demos.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="stat-icon-wrap stat-icon-green" style="margin-bottom: 1.25rem;">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Zero-Dependency Analytics</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">
+            Dynamic SVG/Canvas charts calculate status distribution, severity breakdowns, and hotspot analytics completely offline.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="stat-icon-wrap stat-icon-amber" style="margin-bottom: 1.25rem;">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Severity Prioritization</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">
+            High-severity issues like burst pipes are highlighted in red to enable rapid emergency triage before structural damage occurs.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="stat-icon-wrap stat-icon-blue" style="margin-bottom: 1.25rem;">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Staff Assignment System</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">
+            Supervisors can assign named technicians (plumbing teams, senior electricians), update notes, and alter status dynamically.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="stat-icon-wrap stat-icon-green" style="margin-bottom: 1.25rem;">
+            <svg style="width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Water Conservation Model</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.5;">
+            Configurable estimation calculator displays realistic water savings based on resolved incidents and standard loss coefficients.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section-padding" style="background: var(--water-hero); color: #ffffff; text-align: center;">
+    <div class="container" style="max-width: 760px;">
+      <h2 style="color: #ffffff; font-size: 2.35rem; margin-bottom: 1rem;">
+        Notice a Water Leakage on Campus?
+      </h2>
+      <p style="color: #cbd5e1; font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
+        Don't let clean water go down the drain. Take 30 seconds to submit a report and help our campus facilities team fix it promptly.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+        <a href="report.html" class="btn btn-primary btn-lg">
+          <svg style="width: 20px; height: 20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+          Report a Leak Now
+        </a>
+        <a href="dashboard.html" class="btn btn-outline btn-lg" style="color: #ffffff; border-color: rgba(255, 255, 255, 0.4);">
+          Access Admin Dashboard
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="brand-logo" style="color: #ffffff; margin-bottom: 1rem; display: inline-flex;">
+            <div class="brand-icon">
+              <svg style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <div class="brand-text" style="color: #ffffff;">
+              Aqua<span>Watch</span>
+              <span class="brand-tagline-sub" style="color: #94a3b8;">Detect • Report • Conserve</span>
+            </div>
+          </a>
+          <p class="footer-text">
+            AquaWatch is a smart water leakage reporting and monitoring system engineered for educational institutions, hostels, and residential communities to eliminate water wastage through crowd-sourced vigilance and structured maintenance.
+          </p>
+          <div style="margin-top: 1rem; font-size: 0.82rem; color: #94a3b8;">
+            <strong>College Hackathon Prototype</strong> • Software-Only Demonstration
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Platform Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home Overview</a></li>
+            <li><a href="report.html">Report Leakage Form</a></li>
+            <li><a href="tracking.html">Track Complaint Status</a></li>
+            <li><a href="dashboard.html">Admin Management</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Technology Stack</h4>
+          <ul class="footer-links">
+            <li><span style="color: #cbd5e1;">Semantic HTML5</span></li>
+            <li><span style="color: #cbd5e1;">Modern CSS3 & Flex/Grid</span></li>
+            <li><span style="color: #cbd5e1;">Vanilla ES6+ JavaScript</span></li>
+            <li><span style="color: #cbd5e1;">Browser LocalStorage</span></li>
+            <li><span style="color: #cbd5e1;">HTML5 Canvas Compression</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Emergency Facilities</h4>
+          <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.6; margin-bottom: 0.75rem;">
+            For critical burst pipe emergencies, notify the Campus Physical Plant Division immediately:
+          </p>
+          <div style="font-size: 0.95rem; color: var(--accent); font-weight: 700;">
+            📞 Campus Ext: 4401 / 4402
+          </div>
+          <div style="font-size: 0.82rem; color: #94a3b8; margin-top: 0.35rem;">
+            Central Facilities Office, Block A
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 AquaWatch • Smart Water Leakage Reporting and Monitoring System. All rights reserved.
+        </div>
+        <div style="color: #94a3b8;">
+          Designed & Built for College Hackathon Evaluation
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Role Switcher Widget -->
+  <div class="role-switcher-widget" id="role-switcher-widget">
+    <button type="button" class="role-switcher-btn" id="role-switcher-btn" aria-label="Switch User or Admin View" aria-haspopup="true" aria-expanded="false" title="Switch View (User / Admin)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </button>
+    <div class="role-dropdown-menu" id="role-dropdown-menu" role="menu">
+      <div class="role-dropdown-header">SWITCH VIEW</div>
+      <a href="report.html" class="role-dropdown-item active" id="role-opt-user" role="menuitem">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>User View</span>
+        <span class="role-check-mark">✓</span>
+      </a>
+      <a href="dashboard.html" class="role-dropdown-item" id="role-opt-admin" role="menuitem">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>Admin View</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Live update stats on home page from LocalStorage
+    document.addEventListener('DOMContentLoaded', () => {
+      function refreshHomeStats() {
+        if (typeof AquaStorage === 'undefined') return;
+        const stats = AquaStorage.getStats();
+
+        const heroTotal = document.getElementById('hero-stat-total');
+        const heroSaved = document.getElementById('hero-stat-saved');
+        const statTotal = document.getElementById('stat-total-count');
+        const statPending = document.getElementById('stat-pending-count');
+        const statResolved = document.getElementById('stat-resolved-count');
+        const statRate = document.getElementById('stat-resolution-rate');
+        const statLitres = document.getElementById('stat-litres-saved');
+
+        if (heroTotal) heroTotal.textContent = stats.total;
+        if (heroSaved) heroSaved.textContent = `${stats.estimatedWaterSaved.toLocaleString()} L`;
+        if (statTotal) statTotal.textContent = stats.total;
+        if (statPending) statPending.textContent = stats.pending;
+        if (statResolved) statResolved.textContent = stats.resolved;
+        if (statRate) statRate.textContent = `${stats.resolutionRate}% resolution rate`;
+        if (statLitres) statLitres.textContent = `${stats.estimatedWaterSaved.toLocaleString()} L`;
+      }
+
+      refreshHomeStats();
+
+      // Listen for changes from other tabs
+      window.addEventListener('storage', () => {
+        refreshHomeStats();
+      });
+    });
+  </script>
+</body>
+</html>

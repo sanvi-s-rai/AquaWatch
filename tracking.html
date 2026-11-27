@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Report Status - AquaWatch</title>
+  <meta name="description" content="Track your campus water leakage complaint in real-time. Follow ticket progression from Pending to Resolved.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="AquaWatch Home">
+        <div class="brand-icon">
+          <svg style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          Aqua<span>Watch</span>
+          <span class="brand-tagline-sub">Detect • Report • Conserve</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="report.html" class="nav-link">Report Leakage</a></li>
+        <li><a href="tracking.html" class="nav-link active">Track Reports</a></li>
+        <li><a href="dashboard.html" class="nav-link">Admin Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="report.html" class="btn btn-primary btn-sm">
+          <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          Report a Leak
+        </a>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tracking Hero & Search Section -->
+  <section class="tracking-hero">
+    <div class="container">
+      <span class="badge" style="background: rgba(0, 229, 255, 0.2); color: #00e5ff; border: 1px solid rgba(0, 229, 255, 0.4); margin-bottom: 0.75rem;">
+        Real-Time Incident Lookup
+      </span>
+      <h1>Track Water Leakage Report</h1>
+      <p>
+        Enter your unique ticket ID below to inspect current repair progression, assigned technician details, and resolution milestones.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="tracking-search-bar">
+        <input 
+          type="text" 
+          id="tracking-search-input" 
+          placeholder="Enter Report ID (e.g. AW-1001 or 1001)"
+          autocomplete="off"
+        >
+        <button type="button" id="btn-track-search" class="btn btn-primary btn-lg" style="border-radius: var(--radius-full); padding: 0.75rem 1.75rem;">
+          <svg style="width: 18px; height: 18px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Track Ticket
+        </button>
+      </div>
+
+      <!-- Quick Demo ID Chips -->
+      <div class="recent-ids-wrapper">
+        <div id="recent-ids-pills"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tracking Result Container -->
+  <main class="container track-result-wrapper" style="min-height: 400px;">
+    <div id="tracking-result-area">
+      <!-- Default Prompt Card when no search performed -->
+      <div class="track-detail-card empty-state" style="padding: 4rem 2rem;">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <h3 class="empty-title">Ready to Track Your Report</h3>
+        <p class="empty-subtitle">
+          Type your ticket ID into the search bar above or click any of the sample tickets to inspect real-time progress.
+        </p>
+        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+          <button class="btn btn-primary btn-sm" onclick="document.getElementById('tracking-search-input').value='AW-1001'; document.getElementById('btn-track-search').click();">
+            View Sample Resolved: AW-1001
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('tracking-search-input').value='AW-1002'; document.getElementById('btn-track-search').click();">
+            View In-Progress: AW-1002
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="brand-logo" style="color: #ffffff; margin-bottom: 1rem; display: inline-flex;">
+            <div class="brand-icon">
+              <svg style="width: 22px; height: 22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+              </svg>
+            </div>
+            <div class="brand-text" style="color: #ffffff;">
+              Aqua<span>Watch</span>
+              <span class="brand-tagline-sub" style="color: #94a3b8;">Detect • Report • Conserve</span>
+            </div>
+          </a>
+          <p class="footer-text">
+            Real-time status updates sync directly with the Facilities Management Admin console through shared browser storage.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html">Report Leakage</a></li>
+            <li><a href="tracking.html">Track Complaint</a></li>
+            <li><a href="dashboard.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Emergency Contact</h4>
+          <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.6;">
+            If water leakage is near electrical distribution boards, call Campus Emergency <strong>Ext 4401</strong> immediately.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 AquaWatch • Smart Water Leakage Reporting and Monitoring Platform.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Role Switcher Widget -->
+  <div class="role-switcher-widget" id="role-switcher-widget">
+    <button type="button" class="role-switcher-btn" id="role-switcher-btn" aria-label="Switch User or Admin View" aria-haspopup="true" aria-expanded="false" title="Switch View (User / Admin)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </button>
+    <div class="role-dropdown-menu" id="role-dropdown-menu" role="menu">
+      <div class="role-dropdown-header">SWITCH VIEW</div>
+      <a href="report.html" class="role-dropdown-item active" id="role-opt-user" role="menuitem">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>User View</span>
+        <span class="role-check-mark">✓</span>
+      </a>
+      <a href="dashboard.html" class="role-dropdown-item" id="role-opt-admin" role="menuitem">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>Admin View</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Modal: Printable Location Sticker -->
+  <div id="modal-print-sticker" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-sticker-title">
+    <div class="modal-content" style="max-width: 480px; text-align: center;">
+      <div class="modal-header">
+        <h3 id="modal-sticker-title" style="margin: 0; font-size: 1.15rem;">Campus Location QR Sticker</h3>
+        <button type="button" class="btn-close-modal" data-dismiss="modal" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="printable-sticker-area" style="padding: 2rem 1.5rem; background: #f8fafc;">
+        <div style="background: #ffffff; border: 2px dashed #008dda; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <svg style="width: 22px; height: 22px; color: #008dda;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+            <strong style="font-size: 1.25rem; color: #0b192c; letter-spacing: -0.02em;">AquaWatch</strong>
+          </div>
+          <div style="font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em;">
+            CAMPUS WATER FIXTURE LOCATION
+          </div>
+          <div id="sticker-qr-target" style="display: flex; justify-content: center; margin: 1rem 0;"></div>
+          <div id="sticker-ticket-id" style="font-size: 1.3rem; font-weight: 800; color: #008dda; margin-bottom: 0.25rem;"></div>
+          <div id="sticker-location-name" style="font-size: 1.05rem; font-weight: 700; color: #0b192c;"></div>
+          <div id="sticker-location-spec" style="font-size: 0.85rem; color: #64748b; margin-bottom: 0.75rem;"></div>
+          <div style="font-size: 0.75rem; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 0.5rem;">
+            Scan with smartphone camera to track repair status or report a leak
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: center;">
+        <button type="button" class="btn btn-outline" data-dismiss="modal">Close</button>
+        <button type="button" id="btn-do-print" class="btn btn-primary" onclick="window.print();">
+          <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print Location Sticker
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>
